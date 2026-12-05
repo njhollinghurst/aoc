@@ -34,29 +34,30 @@ for y in range(len(map)):
 print(nsq/4)
 
 # Part 2, slightly faster
-trees = [ set(), set() ]  # split into even and odd phase trees (opposite corners have same phase)
+trees = [ [], [] ]  # split into even and odd phase trees (opposite corners have same phase)
 nsq = 0
 H = len(map)
 W = len(map[0])
 for y in range(H):
         for x in range(W):
                 if map[y][x] == '#':
-                        trees[(y+x)&1].add((y,x))
+                        trees[(y+x)&1].append((y,x))
 
 for p in range(2):
-        for t in trees[p]:
-                for t1 in trees[p]:
-                        if t1 > t:
-                                y=t[0]
-                                x=t[1]
-                                h=t1[0]-y
-                                w=t1[1]-x
-                                y1 = y+(h+w)//2
-                                x1 = x+(w-h)//2
-                                if y1 >= 0 and y1 < H and x1 >= 0 and x1 < W and map[y1][x1]=='#':
-                                        y2 = y+(h-w)//2
-                                        x2 = x+(w+h)//2
-                                        if y2 >= 0 and y2 < H and x2 >= 0 and x2 < W and map[y2][x2]=='#':
-                                                nsq += 1
+        for i in range(len(trees[p])):
+                t = trees[p][i]
+                for i1 in range(i+1,len(trees[p])):
+                        t1 = trees[p][i1]
+                        y=t[0]
+                        x=t[1]
+                        h=t1[0]-y
+                        w=t1[1]-x
+                        y1 = y+(h+w)//2
+                        x1 = x+(w-h)//2
+                        if y1 >= 0 and y1 < H and x1 >= 0 and x1 < W and map[y1][x1]=='#':
+                                y2 = y+(h-w)//2
+                                x2 = x+(w+h)//2
+                                if y2 >= 0 and y2 < H and x2 >= 0 and x2 < W and map[y2][x2]=='#':
+                                        nsq += 1
 
 print(nsq//2)
